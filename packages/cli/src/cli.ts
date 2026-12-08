@@ -338,6 +338,8 @@ Usage:
   vapi mcp [--account <name>] [--json]
   vapi mcp install <claude-code|claude-desktop|cursor|codex> [--home <dir>] [--registry <url>] [--no-link] [--json]
   vapi serve [--json]
+  vapi status [--json]
+    Show account, wallet, vault and spend status. Bare \`vapi\` does the same.
   vapi version [--json]
   vapi help [--json]
 
@@ -439,6 +441,10 @@ export async function runCli(
 
     let exitCode: number;
     switch (command) {
+      case "status":
+        await statusCommand(args.slice(1), json, io, dependencies);
+        exitCode = 0;
+        break;
       case "init":
         await initCommand(args.slice(1), json, io, dependencies);
         exitCode = 0;

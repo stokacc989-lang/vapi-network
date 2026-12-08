@@ -12,6 +12,10 @@ sentence under it is the summary shown on the
 
 ## Unreleased
 
+### Fixed
+
+- `vapi status` now shows the status screen. Before, the command the ceiling-sweep errors name failed with `Unknown command "status"`; only a bare `vapi` showed status.
+
 ## 0.18.0 - 2026-12-04
 
 Reward pools gain a claim cutoff, claim times and evidence downloads, and pool claims, payouts and funding wait for vAPI to index them.
